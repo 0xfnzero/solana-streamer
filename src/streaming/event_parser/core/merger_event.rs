@@ -81,6 +81,9 @@ pub fn merge(instruction_event: &mut DexEvent, cpi_log_event: DexEvent) {
                 e.fee_recipient = cpie.fee_recipient;
                 e.fee_basis_points = cpie.fee_basis_points;
                 e.fee = cpie.fee;
+                e.creator_fee_unclaimed = cpie.creator_fee_unclaimed;
+                e.quote_transfer_fee = cpie.quote_transfer_fee;
+                e.block0_fee = cpie.block0_fee;
                 e.creator = cpie.creator;
                 e.creator_fee_basis_points = cpie.creator_fee_basis_points;
                 e.creator_fee = cpie.creator_fee;

@@ -794,6 +794,8 @@ pub(crate) fn pumpfun_trade_from_parser_with_event_type(
         quote_amount: t.quote_amount,
         virtual_quote_reserves: t.virtual_quote_reserves,
         creator_fee_unclaimed: t.creator_fee_unclaimed,
+        quote_transfer_fee: t.quote_transfer_fee,
+        block0_fee: t.block0_fee,
         real_quote_reserves: t.real_quote_reserves,
         holder_rewards_bps: t.holder_rewards_bps,
         holder_rewards: t.holder_rewards,

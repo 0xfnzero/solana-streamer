@@ -167,6 +167,14 @@ pub struct PumpFunTradeEvent {
     #[borsh(skip)]
     #[serde(default)]
     pub creator_fee_unclaimed: u64,
+    /// Quote-token transfer fee reported by execution; unavailable from Shred inputs alone.
+    #[borsh(skip)]
+    #[serde(default)]
+    pub quote_transfer_fee: u64,
+    /// Block0 portion already included in fee; zero for legacy and Shred-only events.
+    #[borsh(skip)]
+    #[serde(default)]
+    pub block0_fee: u64,
     #[borsh(skip)]
     pub metadata: EventMetadata,
     pub mint: Pubkey,
@@ -660,6 +668,9 @@ pub struct PumpFunPostCompleteBuyEvent {
     pub quote_in: u64,
     pub fee_basis_points: u64,
     pub fee: u64,
+    /// Block0 portion of fee, not an additional charge.
+    #[serde(default)]
+    pub block0_fee: u64,
     pub creator_fee_basis_points: u64,
     pub creator_fee: u64,
     pub buyback_fee: u64,

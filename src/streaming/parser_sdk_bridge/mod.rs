@@ -148,6 +148,38 @@ mod tests {
     use solana_sdk::{pubkey::Pubkey, signature::Signature};
 
     #[test]
+    fn block0_fees_survive_bridge_merge_and_legacy_json() {
+        let parsed = PbPumpTrade {
+            fee: 100,
+            creator_fee_unclaimed: 11,
+            quote_transfer_fee: 22,
+            block0_fee: 33,
+            token_amount: 200,
+            ..Default::default()
+        };
+        let converted = convert_parser_event(PbDexEvent::PumpFunTrade(parsed), None, 0).unwrap();
+        let mut instruction = DexEvent::PumpFunTradeEvent(Default::default());
+        crate::streaming::event_parser::core::merger_event::merge(&mut instruction, converted);
+        let DexEvent::PumpFunTradeEvent(trade) = instruction else { panic!("expected trade") };
+        assert_eq!((trade.fee, trade.creator_fee_unclaimed, trade.quote_transfer_fee, trade.block0_fee),
+            (100, 11, 22, 33));
+        let mut legacy = serde_json::to_value(&trade).unwrap();
+        let fields = legacy.as_object_mut().unwrap();
+        fields.remove("quote_transfer_fee");
+        fields.remove("block0_fee");
+        let legacy: crate::streaming::event_parser::protocols::pumpfun::events::PumpFunTradeEvent =
+            serde_json::from_value(legacy).unwrap();
+        assert_eq!((legacy.quote_transfer_fee, legacy.block0_fee), (0, 0));
+
+        let post = sol_parser_sdk::core::events::PumpFunPostCompleteBuyEvent {
+            fee: 100, block0_fee: 33, ..Default::default()
+        };
+        let converted = convert_parser_event(PbDexEvent::PumpFunPostCompleteBuy(post), None, 0).unwrap();
+        let DexEvent::PumpFunPostCompleteBuyEvent(post) = converted else { panic!("expected post-complete buy") };
+        assert_eq!((post.fee, post.block0_fee), (100, 33));
+    }
+
+    #[test]
     fn converts_pumpfun_trade_preserving_amounts() {
         let mut t = PbPumpTrade::default();
         t.metadata = EventMetadata {
@@ -187,6 +219,10 @@ mod tests {
         t.real_quote_reserves = 16;
         t.holder_rewards_bps = 17;
         t.holder_rewards = 18;
+        t.fee = 100;
+        t.creator_fee_unclaimed = 11;
+        t.quote_transfer_fee = 22;
+        t.block0_fee = 33;
         t.is_buy = true;
 
         let ev = convert_parser_event(PbDexEvent::PumpFunTrade(t), None, 999).expect("convert");
@@ -195,6 +231,7 @@ mod tests {
                 assert_eq!(st.metadata.slot, 42);
                 assert_eq!(st.metadata.event_type, EventType::PumpFunTrade);
                 assert_eq!(st.metadata.recv_us, 999);
+                assert_eq!((st.fee, st.creator_fee_unclaimed, st.quote_transfer_fee, st.block0_fee), (100, 11, 22, 33));
                 assert_eq!(st.sol_amount, 100);
                 assert_eq!(st.token_amount, 200);
                 assert_eq!(st.amount, 200);
