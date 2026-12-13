@@ -57,6 +57,7 @@ pub enum ProtocolType {
     MeteoraDlmm,
     Common,
     PumpFees,
+    MeteoraAlphaVault,
 }
 
 /// Event type enumeration
@@ -233,6 +234,7 @@ pub enum EventType {
     // Appended to preserve existing Borsh enum discriminants.
     TransactionCost,
     RaydiumCpmmCollectCreatorFee,
+    MeteoraAlphaVaultEscrowDeposit,
 }
 
 pub const ACCOUNT_EVENT_TYPES: &[EventType] = &[

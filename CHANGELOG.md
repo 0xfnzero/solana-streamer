@@ -1,5 +1,9 @@
 # Changelog
 
+## v8.0.0 — 2026-12-14
+
+Add Meteora Alpha Vault executed deposit events, filtering, log/CPI deduplication and a subscription example. See [migration notes](RELEASE_NOTES.md).
+
 ## v5.0.0 — 2026-10-22
 
 Synchronize SDK code, examples, version navigation and AI release rules. Read the [release and migration notes](RELEASE_NOTES.md) for callback removals, V3 defaults and the Go /v9 migration.

@@ -1,5 +1,9 @@
 # 版本记录
 
+## v8.0.0 — 2026-12-14
+
+新增 Meteora Alpha Vault 实际充值事件、过滤及日志/CPI 去重，补充订阅示例。迁移影响见 [发布说明](RELEASE_NOTES.md)。
+
 ## v5.0.0 — 2026-10-22
 
 同步 SDK、examples、版本导航及 AI 发布规则。请阅读 [发布与迁移说明](RELEASE_NOTES.md)，尤其注意事件精简、V3 默认行为和 Go /v9 模块迁移。

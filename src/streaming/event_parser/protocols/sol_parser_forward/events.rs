@@ -474,3 +474,14 @@ pub struct MeteoraDlmmClaimFeeEvent {
     pub fee_x: u64,
     pub fee_y: u64,
 }
+
+/// Executed Alpha Vault presale deposit in raw deposit-token units.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MeteoraAlphaVaultEscrowDepositEvent {
+    pub metadata: EventMetadata,
+    pub vault: Pubkey,
+    pub escrow: Pubkey,
+    pub owner: Pubkey,
+    pub amount: u64,
+    pub vault_total_deposit: u64,
+}

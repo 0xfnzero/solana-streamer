@@ -40,7 +40,7 @@
     <a href="https://discord.gg/vuazbGkqQE">Discord</a>
 </p>
 
-Current version: **7.0.0**. Read the [migration notes](RELEASE_NOTES.md) before upgrading; see the [changelog](CHANGELOG.md) for historical changes.
+Current version: **8.0.0**. Read the [migration notes](RELEASE_NOTES.md) before upgrading; see the [changelog](CHANGELOG.md) for historical changes.
 
 ## Contents
 
@@ -63,7 +63,7 @@ Repositories are versioned independently; follow each SDK’s installation guide
 
 | Language | Repository | Purpose | Version |
 |----------|------------|-------------|---------|
-| Rust | [sol-parser-sdk](https://github.com/0xfnzero/sol-parser-sdk) | DEX transaction and account event parsing | `v0.12.0` |
+| Rust | [sol-parser-sdk](https://github.com/0xfnzero/sol-parser-sdk) | DEX transaction and account event parsing | `v0.13.0` |
 | Node.js | [sol-parser-sdk-nodejs](https://github.com/0xfnzero/sol-parser-sdk-nodejs) | DEX transaction and account event parsing | `v0.11.0` |
 | Python | [sol-parser-sdk-python](https://github.com/0xfnzero/sol-parser-sdk-python) | DEX transaction and account event parsing | `v0.11.0` |
 | Go | [sol-parser-sdk-golang](https://github.com/0xfnzero/sol-parser-sdk-golang) | DEX transaction and account event parsing | `v0.11.0` |
@@ -72,7 +72,7 @@ Repositories are versioned independently; follow each SDK’s installation guide
 | Python | [sol-trade-sdk-python](https://github.com/0xfnzero/sol-trade-sdk-python) | Transaction building, signing and multi-channel submission | `v12.0.1` |
 | Go | [sol-trade-sdk-golang](https://github.com/0xfnzero/sol-trade-sdk-golang) | Transaction building, signing and multi-channel submission | `v12.0.1` |
 | Rust | [sol-shred-sdk](https://github.com/0xfnzero/sol-shred-sdk) | Raw shred decoding and ShredStream instruction events | `v7.0.0` |
-| Rust | [solana-streamer](https://github.com/0xfnzero/solana-streamer) | gRPC / ShredStream subscriptions and event streaming | `v7.0.0` |
+| Rust | [solana-streamer](https://github.com/0xfnzero/solana-streamer) | gRPC / ShredStream subscriptions and event streaming | `v8.0.0` |
 | Rust | [sol-trade-router-sdk](https://github.com/0xfnzero/sol-trade-router-sdk) | On-chain multi-hop router and client SDK | `v0.5.0` |
 
 <a id="installation"></a>
@@ -81,17 +81,17 @@ Repositories are versioned independently; follow each SDK’s installation guide
 
 ```toml
 # Add to your Cargo.toml
-solana-streamer-sdk = "7.0.0"
+solana-streamer-sdk = "8.0.0"
 ```
 
 Parser backend features:
 
 ```toml
 # Default: sol-parser-sdk parse-borsh backend
-solana-streamer-sdk = "7.0.0"
+solana-streamer-sdk = "8.0.0"
 
 # Zero-copy parser backend for latency-sensitive bots
-solana-streamer-sdk = { version = "7.0.0", default-features = false, features = ["sdk-parse-zero-copy"] }
+solana-streamer-sdk = { version = "8.0.0", default-features = false, features = ["sdk-parse-zero-copy"] }
 ```
 
 If both `sdk-parse-borsh` and `sdk-parse-zero-copy` are enabled, `sol-parser-sdk 0.6.1+` uses the zero-copy backend.
@@ -109,7 +109,7 @@ Add the dependency to your `Cargo.toml`:
 
 ```toml
 # Add to your Cargo.toml
-solana-streamer-sdk = { path = "./solana-streamer", version = "7.0.0" }
+solana-streamer-sdk = { path = "./solana-streamer", version = "8.0.0" }
 ```
 
 <a id="what-this-sdk-is-for"></a>
@@ -477,6 +477,20 @@ Note: Multiple subscription attempts on the same client return an error.
 - **Common/account events**: Token accounts, token metadata, nonce accounts, block metadata, ComputeBudget events, and supported protocol account states such as Raydium CLMM/CPMM, Pump/PumpSwap, and Orca Whirlpool accounts
 
 <a id="event-streaming-services"></a>
+
+### Meteora Alpha Vault deposits
+
+Use `Protocol::MeteoraAlphaVault` and `EventType::MeteoraAlphaVaultEscrowDeposit`
+to receive `DexEvent::MeteoraAlphaVaultEscrowDepositEvent`. Fields are `vault`,
+`escrow`, `owner`, executed `amount`, `vault_total_deposit` and metadata.
+Amounts are raw deposit-token units, not the instruction's `max_amount`.
+SOL wrapping is not another deposit. Failed transactions are excluded and
+log/CPI copies are deduplicated by the parser. ShredStream cannot confirm deposits.
+Resolve vault mint/decimals separately, outside the parsing hot path.
+
+Set `GRPC_ENDPOINT` and optional `GRPC_AUTH_TOKEN`, then run
+`cargo run --example meteora_alpha_vault_deposits`.
+
 
 ## 🌐 Event Streaming Services
 

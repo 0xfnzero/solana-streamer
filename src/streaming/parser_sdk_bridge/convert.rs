@@ -3,7 +3,9 @@ use crate::streaming::event_parser::common::filter::passes_event_type_filter;
 use crate::streaming::event_parser::common::types::{EventType, ProtocolType};
 use crate::streaming::event_parser::common::EventMetadata;
 use crate::streaming::event_parser::protocols::block::block_meta_event::BlockMetaEvent;
-use crate::streaming::event_parser::protocols::sol_parser_forward::events::ParserSdkErrorEvent;
+use crate::streaming::event_parser::protocols::sol_parser_forward::events::{
+    MeteoraAlphaVaultEscrowDepositEvent, ParserSdkErrorEvent,
+};
 use crate::streaming::event_parser::{DexEvent, Protocol};
 use prost_types::Timestamp;
 use sol_parser_sdk::DexEvent as PbDexEvent;
@@ -23,6 +25,26 @@ pub(crate) fn convert_parser_event(
     recv_wall_us: i64,
 ) -> Option<DexEvent> {
     match ev {
+        PbDexEvent::MeteoraAlphaVaultEscrowDeposit(e) => {
+            let metadata = adapt_pm(
+                e.metadata,
+                bt,
+                recv_wall_us,
+                ProtocolType::MeteoraAlphaVault,
+                EventType::MeteoraAlphaVaultEscrowDeposit,
+                sol_parser_sdk::instr::program_ids::METEORA_ALPHA_VAULT_PROGRAM_ID,
+            );
+            Some(DexEvent::MeteoraAlphaVaultEscrowDepositEvent(
+                MeteoraAlphaVaultEscrowDepositEvent {
+                    metadata,
+                    vault: e.vault,
+                    escrow: e.escrow,
+                    owner: e.owner,
+                    amount: e.amount,
+                    vault_total_deposit: e.vault_total_deposit,
+                },
+            ))
+        }
         PbDexEvent::PumpFunPostCompleteBuy(e) => {
             let meta = adapt_pm(
                 e.metadata.clone(),

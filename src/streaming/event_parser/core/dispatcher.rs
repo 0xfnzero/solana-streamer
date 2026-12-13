@@ -91,6 +91,11 @@ impl EventDispatcher {
             }
             // Meteora DBC is currently log-side in sol-parser-sdk; direct inner dispatch is absent.
             Protocol::MeteoraDbc => None,
+            Protocol::MeteoraAlphaVault => sol_parser_sdk::logs::meteora_alpha_vault::parse_cpi(
+                &disc,
+                inner_instruction_data,
+                pm,
+            ),
             Protocol::OrcaWhirlpool => all_inner::orca::parse(&disc, inner_instruction_data, pm),
             Protocol::MeteoraPools => {
                 all_inner::meteora_amm::parse(&disc, inner_instruction_data, pm)
@@ -123,6 +128,8 @@ impl EventDispatcher {
             Some(Protocol::RaydiumAmmV4)
         } else if program_id == &program_ids::METEORA_DAMM_V2_PROGRAM_ID {
             Some(Protocol::MeteoraDammV2)
+        } else if program_id == &program_ids::METEORA_ALPHA_VAULT_PROGRAM_ID {
+            Some(Protocol::MeteoraAlphaVault)
         } else if program_id == &program_ids::METEORA_DBC_PROGRAM_ID {
             Some(Protocol::MeteoraDbc)
         } else if program_id == &program_ids::ORCA_WHIRLPOOL_PROGRAM_ID {
@@ -164,6 +171,7 @@ impl EventDispatcher {
             Protocol::RaydiumAmmV4 => program_ids::RAYDIUM_AMM_V4_PROGRAM_ID,
             Protocol::MeteoraDammV2 => program_ids::METEORA_DAMM_V2_PROGRAM_ID,
             Protocol::MeteoraDbc => program_ids::METEORA_DBC_PROGRAM_ID,
+            Protocol::MeteoraAlphaVault => program_ids::METEORA_ALPHA_VAULT_PROGRAM_ID,
             Protocol::OrcaWhirlpool => program_ids::ORCA_WHIRLPOOL_PROGRAM_ID,
             Protocol::MeteoraPools => program_ids::METEORA_POOLS_PROGRAM_ID,
             Protocol::MeteoraDlmm => program_ids::METEORA_DLMM_PROGRAM_ID,

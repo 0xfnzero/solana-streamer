@@ -323,6 +323,7 @@ fn push_streamer_event_sdk_grpc_types(
         }
         St::MeteoraDammV2CreateConfig => out.push(Sdk::MeteoraDammV2CreateConfig),
         St::MeteoraDammV2CreateDynamicConfig => out.push(Sdk::MeteoraDammV2CreateDynamicConfig),
+        St::MeteoraAlphaVaultEscrowDeposit => out.push(Sdk::MeteoraAlphaVaultEscrowDeposit),
         St::MeteoraDbcSwap => out.push(Sdk::MeteoraDbcSwap),
         St::MeteoraDbcInitializePool => out.push(Sdk::MeteoraDbcInitializePool),
         St::MeteoraDbcCurveComplete => out.push(Sdk::MeteoraDbcCurveComplete),
@@ -464,6 +465,7 @@ fn push_protocol_sdk_grpc_event_types(protocol: &Protocol, out: &mut Vec<SdkGrpc
             Sdk::MeteoraDammV2CreateConfig,
             Sdk::MeteoraDammV2CreateDynamicConfig,
         ]),
+        StProtocol::MeteoraAlphaVault => out.push(Sdk::MeteoraAlphaVaultEscrowDeposit),
         StProtocol::MeteoraDbc => out.extend_from_slice(&[
             Sdk::MeteoraDbcSwap,
             Sdk::MeteoraDbcInitializePool,

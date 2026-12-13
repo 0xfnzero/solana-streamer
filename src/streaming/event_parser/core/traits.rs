@@ -15,14 +15,15 @@ use crate::streaming::event_parser::protocols::raydium_amm_v4::events::*;
 use crate::streaming::event_parser::protocols::raydium_clmm::events::*;
 use crate::streaming::event_parser::protocols::raydium_cpmm::events::*;
 use crate::streaming::event_parser::protocols::sol_parser_forward::events::{
-    MeteoraDbcCurveCompleteEvent, MeteoraDbcInitializePoolEvent, MeteoraDbcSwapEvent,
-    MeteoraDlmmAddLiquidityEvent, MeteoraDlmmClaimFeeEvent, MeteoraDlmmClosePositionEvent,
-    MeteoraDlmmCreatePositionEvent, MeteoraDlmmInitializeBinArrayEvent,
-    MeteoraDlmmInitializePoolEvent, MeteoraDlmmRemoveLiquidityEvent, MeteoraDlmmSwapEvent,
-    MeteoraPoolsAddLiquidityEvent, MeteoraPoolsBootstrapLiquidityEvent,
-    MeteoraPoolsPoolCreatedEvent, MeteoraPoolsRemoveLiquidityEvent, MeteoraPoolsSetPoolFeesEvent,
-    MeteoraPoolsSwapEvent, OrcaFeeTierAccountEvent, OrcaPositionAccountEvent,
-    OrcaTickArrayAccountEvent, OrcaWhirlpoolAccountEvent, OrcaWhirlpoolLiquidityDecreasedEvent,
+    MeteoraAlphaVaultEscrowDepositEvent, MeteoraDbcCurveCompleteEvent,
+    MeteoraDbcInitializePoolEvent, MeteoraDbcSwapEvent, MeteoraDlmmAddLiquidityEvent,
+    MeteoraDlmmClaimFeeEvent, MeteoraDlmmClosePositionEvent, MeteoraDlmmCreatePositionEvent,
+    MeteoraDlmmInitializeBinArrayEvent, MeteoraDlmmInitializePoolEvent,
+    MeteoraDlmmRemoveLiquidityEvent, MeteoraDlmmSwapEvent, MeteoraPoolsAddLiquidityEvent,
+    MeteoraPoolsBootstrapLiquidityEvent, MeteoraPoolsPoolCreatedEvent,
+    MeteoraPoolsRemoveLiquidityEvent, MeteoraPoolsSetPoolFeesEvent, MeteoraPoolsSwapEvent,
+    OrcaFeeTierAccountEvent, OrcaPositionAccountEvent, OrcaTickArrayAccountEvent,
+    OrcaWhirlpoolAccountEvent, OrcaWhirlpoolLiquidityDecreasedEvent,
     OrcaWhirlpoolLiquidityIncreasedEvent, OrcaWhirlpoolPoolInitializedEvent,
     OrcaWhirlpoolSwapEvent, OrcaWhirlpoolsConfigAccountEvent, ParserSdkErrorEvent,
 };
@@ -174,6 +175,7 @@ pub enum DexEvent {
     PumpFunSweepBondingCurveFeeEvent(PumpFunSweepBondingCurveFeeEvent),
     PumpFunCompleteEvent(PumpFunCompleteEvent),
     PumpSwapSweepPoolFeeEvent(PumpSwapSweepPoolFeeEvent),
+    MeteoraAlphaVaultEscrowDepositEvent(MeteoraAlphaVaultEscrowDepositEvent),
 }
 
 /// Macro to generate metadata accessors for all DexEvent variants
@@ -196,6 +198,7 @@ macro_rules! impl_dex_event_metadata {
 }
 
 impl_dex_event_metadata!(
+    MeteoraAlphaVaultEscrowDepositEvent,
     PumpFunPostCompleteBuyEvent,
     PumpFunSweepBondingCurveFeeEvent,
     PumpFunCompleteEvent,
